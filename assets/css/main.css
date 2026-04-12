@@ -475,25 +475,40 @@ h6 {
   }
 
   .mobile-nav-active .mobile-nav-toggle {
-    color: #fff;
+    color: var(--nav-color);
     position: absolute;
     font-size: 32px;
     top: 15px;
     right: 15px;
     margin-right: 0;
-    z-index: 9999;
+    z-index: 10001;
   }
 
   .mobile-nav-active .navmenu {
     position: fixed;
-    overflow: hidden;
+    overflow: visible;
     inset: 0;
-    background: rgba(33, 37, 41, 0.8);
+    background: transparent;
     transition: 0.3s;
+    z-index: 10000;
   }
 
   .mobile-nav-active .navmenu>ul {
     display: block;
+    position: fixed;
+    top: 74px;
+    right: 16px;
+    left: auto;
+    bottom: auto;
+    width: min(260px, calc(100vw - 32px));
+    max-height: calc(100vh - 90px);
+    margin: 0;
+    border-radius: 12px;
+    padding: 10px 0;
+  }
+
+  .mobile-nav-active .header .btn-getstarted {
+    display: none !important;
   }
 }
 

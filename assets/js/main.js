@@ -34,8 +34,7 @@
 
   function initThemeToggle() {
     const savedTheme = localStorage.getItem(themeStorageKey);
-    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-    const initialTheme = savedTheme || (prefersLight ? 'light' : 'dark');
+    const initialTheme = savedTheme || 'light';
 
     const toggleBtn = document.createElement('button');
     toggleBtn.id = 'theme-toggle';

@@ -282,4 +282,34 @@
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
+  /**
+   * Profile avatar click effect
+   */
+  const profileAvatar = document.querySelector('.profile-avatar');
+  if (profileAvatar) {
+    let popTimer;
+    profileAvatar.setAttribute('role', 'button');
+    profileAvatar.setAttribute('tabindex', '0');
+    profileAvatar.setAttribute('aria-label', 'Profile photo');
+
+    const triggerAvatarPop = () => {
+      profileAvatar.classList.remove('is-popped');
+      void profileAvatar.offsetWidth;
+      profileAvatar.classList.add('is-popped');
+
+      clearTimeout(popTimer);
+      popTimer = setTimeout(() => {
+        profileAvatar.classList.remove('is-popped');
+      }, 320);
+    };
+
+    profileAvatar.addEventListener('click', triggerAvatarPop);
+    profileAvatar.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        triggerAvatarPop();
+      }
+    });
+  }
+
 })();

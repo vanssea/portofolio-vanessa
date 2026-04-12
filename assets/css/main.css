@@ -24,7 +24,7 @@
   --background-color: #141414; /* Background color for the entire website, including individual sections */
   --default-color: #d9d9d9; /* Default color used for the majority of the text content across the entire website */
   --heading-color: #ededed; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #ff4d4f; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --accent-color: #b388ff; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --surface-color: #1c1c1c; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
@@ -32,11 +32,11 @@
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
   --nav-color: #d9d9d9;  /* The default color of the main navmenu links */
-  --nav-hover-color: #ff4d4f; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-hover-color: #b388ff; /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #2e2e2e; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #2e2e2e; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
   --nav-dropdown-color: #d9d9d9; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #ff4d4f; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-dropdown-hover-color: #b388ff; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Light Mode Overrides */
@@ -50,7 +50,7 @@ body.light-mode {
   --nav-mobile-background-color: #ffffff;
   --nav-dropdown-background-color: #ffffff;
   --nav-dropdown-color: #2b3445;
-  --nav-dropdown-hover-color: #ff4d4f;
+  --nav-dropdown-hover-color: #b388ff;
 }
 
 body.light-mode .light-background {
@@ -497,6 +497,55 @@ h6 {
   }
 }
 
+  /* Navmenu - Split/Tablet: keep links visible */
+  @media (min-width: 992px) and (max-width: 1199px) {
+    .mobile-nav-toggle {
+      display: none;
+    }
+
+    .navmenu {
+      padding: 0;
+    }
+
+    .navmenu ul {
+      display: flex !important;
+      position: static;
+      inset: auto;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .navmenu li {
+      position: relative;
+    }
+
+    .navmenu a,
+    .navmenu a:focus {
+      color: var(--nav-color);
+      padding: 12px 10px;
+      font-size: 15px;
+      font-family: var(--nav-font);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .navmenu li:hover>a,
+    .navmenu .active,
+    .navmenu .active:focus {
+      color: var(--nav-hover-color);
+    }
+
+    .header .btn-getstarted {
+      margin: 0 0 0 16px;
+      padding: 7px 16px;
+      font-size: 13px;
+    }
+  }
+
 /*--------------------------------------------------------------
 # Global Footer
 --------------------------------------------------------------*/
@@ -849,6 +898,10 @@ section,
   justify-content: center;
   overflow: hidden;
   padding-bottom: 80px;
+  background:
+    radial-gradient(1000px 520px at 8% 12%, color-mix(in srgb, var(--accent-color), transparent 82%) 0%, transparent 62%),
+    radial-gradient(820px 460px at 92% 18%, color-mix(in srgb, var(--default-color), transparent 90%) 0%, transparent 64%),
+    linear-gradient(135deg, #050505 0%, #0f1319 48%, #060606 100%);
 }
 
 .hero img {
@@ -863,16 +916,62 @@ section,
 
 .hero:before {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 30%);
+  background: radial-gradient(circle at center, transparent 30%, color-mix(in srgb, #000000, transparent 28%) 100%);
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   border-radius: 0;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--default-color), transparent 96%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--default-color), transparent 96%) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.35;
+  z-index: 2;
+  pointer-events: none;
 }
 
 .hero .container {
   position: relative;
   z-index: 3;
+}
+
+body.light-mode .hero {
+  background:
+    radial-gradient(900px 480px at 10% 10%, color-mix(in srgb, var(--accent-color), white 78%) 0%, transparent 62%),
+    radial-gradient(760px 420px at 92% 16%, color-mix(in srgb, #4f7cff, white 82%) 0%, transparent 64%),
+    linear-gradient(135deg, #f8fbff 0%, #eef4ff 52%, #f4f8ff 100%);
+}
+
+body.light-mode .hero:before {
+  background: radial-gradient(circle at center, transparent 30%, color-mix(in srgb, #b9c6de, transparent 74%) 100%);
+}
+
+body.light-mode .hero:after {
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--default-color), transparent 93%) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--default-color), transparent 93%) 1px, transparent 1px);
+  opacity: 0.28;
+}
+
+body.light-mode .hero h2 {
+  color: var(--heading-color);
+}
+
+body.light-mode .hero p {
+  color: color-mix(in srgb, var(--default-color), transparent 8%);
+}
+
+body.light-mode .hero .social-links a {
+  background: color-mix(in srgb, #ffffff, var(--accent-color) 4%);
+  color: var(--heading-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 8px 20px rgba(18, 24, 38, 0.08);
 }
 
 .hero h2 {
@@ -976,8 +1075,20 @@ section,
   margin: 0 auto 24px;
   position: relative;
   border-radius: 50%;
-  padding: 6px;
-  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #ff6b9d 50%));
+  padding: 3px;
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #c8a4ff 50%));
+  cursor: pointer;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-color), transparent 70%);
+}
+
+.about .profile-card .profile-header .profile-avatar:hover {
+  transform: translateY(-2px);
+}
+
+.about .profile-card .profile-header .profile-avatar.is-popped {
+  transform: translateY(-7px) scale(1.04);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--accent-color), transparent 60%);
 }
 
 .about .profile-card .profile-header .profile-avatar img {
@@ -985,19 +1096,12 @@ section,
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  border: 4px solid var(--surface-color);
+  border: 2px solid var(--surface-color);
+  transition: transform 0.28s ease;
 }
 
-.about .profile-card .profile-header .profile-avatar .status-indicator {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  width: 24px;
-  height: 24px;
-  background: #10b981;
-  border: 4px solid var(--surface-color);
-  border-radius: 50%;
-  animation: pulse 2s infinite;
+.about .profile-card .profile-header .profile-avatar.is-popped img {
+  transform: scale(1.03);
 }
 
 .about .profile-card .profile-header h3 {
@@ -1648,6 +1752,29 @@ section,
   font-size: 0.9rem;
   color: var(--heading-color);
   font-weight: 500;
+}
+
+.resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content .certifications-list .cert-item .cert-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content .certifications-list .cert-item .cert-link {
+  width: fit-content;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 82%);
+  border-radius: 999px;
+  padding: 0.18rem 0.65rem;
+  transition: all 0.25s ease;
+}
+
+.resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content .certifications-list .cert-item .cert-link:hover {
+  color: var(--contrast-color);
+  background: var(--accent-color);
 }
 
 .resume .education-section .education-timeline .timeline-track .timeline-item .timeline-content .certifications-list .cert-item .cert-year {

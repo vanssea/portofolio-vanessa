@@ -27,8 +27,9 @@
         payload[key] = value;
       });
       payload._subject = "Pesan baru dari Website Portofolio - " + (payload.subject || "Contact");
+      payload._replyto = payload.email || "";
       payload._captcha = "false";
-      payload._template = "table";
+      payload._template = "box";
 
       fetch(action, {
         method: "POST",
